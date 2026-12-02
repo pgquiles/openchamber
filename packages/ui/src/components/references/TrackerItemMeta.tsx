@@ -54,7 +54,7 @@ export const TrackerItemMeta: React.FC<{
     const { t } = useI18n();
     const fields = capabilities.fields ? issue.fields ?? [] : [];
     return (
-        <dl className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5">
+        <dl className="grid grid-cols-[fit-content(40%)_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5">
             {parent ? (
                 <MetaRow label={t('references.picker.preview.parent')}>
                     <RelatedTrackerItem issue={parent} onOpen={onOpenIssue} />
@@ -66,7 +66,10 @@ export const TrackerItemMeta: React.FC<{
                 <MetaRow label={t('references.picker.preview.priority')}>{t(TRACKER_PRIORITY_KEYS[issue.priority])}</MetaRow>
             ) : null}
             {fields.map((field) => (
-                <MetaRow key={field.id} label={field.label}>{field.value}</MetaRow>
+                <React.Fragment key={field.id}>
+                    <dt dir="auto" className={cn('min-w-0 oc-ui-start-align typography-meta [overflow-wrap:anywhere]', REFERENCE_META_TEXT)}>{field.label}</dt>
+                    <dd dir="auto" className="min-w-0 oc-ui-start-align typography-meta text-muted-foreground [overflow-wrap:anywhere]">{field.value}</dd>
+                </React.Fragment>
             ))}
             {updated ? <MetaRow label={t('references.picker.preview.updated')}>{updated}</MetaRow> : null}
             {labels.length > 0 ? (

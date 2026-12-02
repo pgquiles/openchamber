@@ -422,6 +422,8 @@ describe('notifications provider contract', () => {
     expect(schemas.data['items.list'].safeParse({ items: [{ ...summary, fields: [] }], cursor: null, hasMore: false }).success).toBe(true);
     expect(schemas.data['items.list'].safeParse({ items: [{ ...summary, fields: [{ id: 'f-1', label: 'Points', value: '5', color: '#fff' }] }], cursor: null, hasMore: false }).success).toBe(false);
     expect(schemas.data['items.list'].safeParse({ items: [{ ...summary, fields: [{ id: '', label: 'Points', value: '5' }] }], cursor: null, hasMore: false }).success).toBe(false);
+    expect(schemas.data['items.list'].safeParse({ items: [{ ...summary, fields: [{ id: '   ', label: 'Points', value: '5' }] }], cursor: null, hasMore: false }).success).toBe(false);
+    expect(schemas.data['items.list'].safeParse({ items: [{ ...summary, fields: [{ id: 'a', label: 'Points', value: '5' }, { id: ' a ', label: 'Sprint', value: '12' }] }], cursor: null, hasMore: false }).success).toBe(false);
     expect(schemas.data['items.list'].safeParse({ items: [{ ...summary, fields: [{ id: 'f-1', label: '', value: '5' }] }], cursor: null, hasMore: false }).success).toBe(false);
     expect(schemas.data['items.list'].safeParse({ items: [{ ...summary, fields: [{ id: 'f-1', label: '   ', value: '5' }] }], cursor: null, hasMore: false }).success).toBe(false);
     expect(schemas.data['items.list'].safeParse({ items: [{ ...summary, fields: [{ id: 'f-1', label: 'Points', value: '' }] }], cursor: null, hasMore: false }).success).toBe(false);
